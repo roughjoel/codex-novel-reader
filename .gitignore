@@ -1,0 +1,7 @@
+.deps/
+.qa/
+node_modules/
+dist/vendor/
+.openai/
+*.tgz
+*.tar.gz

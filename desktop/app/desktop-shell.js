@@ -1,12 +1,8 @@
 const controls=document.querySelector('.window-controls');
 controls.removeAttribute('aria-hidden');
-controls.innerHTML='<button type="button" title="最小化" aria-label="最小化">—</button><button type="button" title="最大化或还原" aria-label="最大化或还原">□</button><button type="button" title="关闭" aria-label="关闭">×</button>';
-const buttons=[...controls.querySelectorAll('button')];
-buttons[0].addEventListener('click',()=>window.readerWindow.minimize());
-buttons[1].addEventListener('click',()=>window.readerWindow.maximize());
-buttons[2].addEventListener('click',()=>window.readerWindow.close());
+controls.removeAttribute('inert');
+for(const button of controls.querySelectorAll('[data-window-action]')){
+ button.removeAttribute('tabindex');
+ button.addEventListener('click',()=>window.readerWindow[button.dataset.windowAction]());
+}
 document.querySelector('.desktop-bar').addEventListener('dblclick',event=>{if(!event.target.closest('button'))window.readerWindow.maximize();});
-const privacy=document.querySelector('.sidebar-bottom span:nth-child(2)');
-if(privacy)privacy.textContent='文件仅保存在此应用';
-const fileInput=document.querySelector('#file-input');
-fileInput.addEventListener('change',()=>setTimeout(()=>{if(privacy)privacy.textContent='文件仅保存在此应用';},300));

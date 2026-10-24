@@ -1,0 +1,6 @@
+Noto Sans SC variable font
+© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Source: https://github.com/notofonts/noto-cjk/blob/main/Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf
+Source Git blob SHA: 5371a543be5fc670c7cdee9760c03554ee3e9b8e
+Converted from TTF to WOFF2 with fontTools 4.67.0. Glyph outlines and names are unchanged.
+License: SIL Open Font License 1.1; see NOTO-SANS-OFL.txt.

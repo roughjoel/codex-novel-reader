@@ -1,8 +1,8 @@
 {
-  "name": "codex-novel-reader-desktop",
-  "productName": "小说阅读器",
+  "name": "readgpt-desktop",
+  "productName": "ReadGPT",
   "version": "1.0.0",
-  "description": "独立运行的 PDF、EPUB 与 TXT 小说阅读器",
+  "description": "ReadGPT：独立运行的 PDF、EPUB 与 TXT 阅读器",
   "main": "main.cjs",
   "private": true
 }

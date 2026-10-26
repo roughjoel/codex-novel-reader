@@ -1,8 +1,14 @@
 const {app,BrowserWindow,Menu,protocol,ipcMain,session}=require('electron');
 const path=require('node:path');
 const {readFile}=require('node:fs/promises');
+const {mkdirSync}=require('node:fs');
 protocol.registerSchemesAsPrivileged([{scheme:'reader',privileges:{standard:true,secure:true,supportFetchAPI:true,corsEnabled:true,stream:true,codeCache:true}}]);
-app.setName('CodexNovelReader');
+// Keep the original profile so renaming preserves books, progress and notes.
+const profile=path.join(app.getPath('appData'),'CodexNovelReader');
+mkdirSync(profile,{recursive:true});
+app.setPath('userData',profile);
+app.setPath('sessionData',profile);
+app.setName('ReadGPT');
 let mainWindow;
 const gotLock=app.requestSingleInstanceLock();
 if(!gotLock)app.quit();
@@ -11,7 +17,7 @@ const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8'
 const csp="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'none'";
 function isTrusted(event){return event.sender===mainWindow?.webContents&&event.senderFrame?.url.startsWith('reader://app/');}
 function createWindow(){
- mainWindow=new BrowserWindow({width:1100,height:900,minWidth:720,minHeight:600,show:false,frame:false,backgroundColor:'#f7f7f7',title:'小说阅读器',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,spellcheck:false}});
+ mainWindow=new BrowserWindow({width:1100,height:900,minWidth:720,minHeight:600,show:false,frame:false,backgroundColor:'#f7f7f7',title:'ReadGPT',autoHideMenuBar:true,webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,spellcheck:false}});
  Menu.setApplicationMenu(null);
  mainWindow.webContents.setWindowOpenHandler(()=>({action:'deny'}));
  mainWindow.webContents.on('will-navigate',(event,url)=>{if(!url.startsWith('reader://app/'))event.preventDefault();});

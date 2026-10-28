@@ -19,7 +19,6 @@
 .assistant-message{min-height:calc(100dvh - 170px);padding-bottom:30px}
 .working-row{gap:5px;padding:5px 0;color:#737373;max-width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 .working-row:hover{background:none;color:#555}
-.thinking-label{display:inline-block;color:#737373;background:linear-gradient(100deg,#737373 30%,#b4b4b4 50%,#737373 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:work-shimmer 2.4s linear infinite}
 
 .working-row>i svg{width:12px;height:12px;color:#aaa;transition:transform .15s}.working-row[aria-expanded=true]>i{transform:rotate(90deg)}
 .work-status-details{margin:8px 0 15px;border-left:2px solid #e8e8e8;padding:2px 0 2px 13px;color:#999;font-size:12px}.work-status-details p{margin:4px 0}
@@ -27,7 +26,12 @@
 .work-reply code{font-family:var(--font-mono);font-size:12px;background:#f1f1f1;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}
 .reply-code{border:1px solid #e8e8e8;border-radius:11px;overflow:hidden;margin:17px 0 20px;background:#f8f8f8}.reply-code-label{padding:7px 13px;background:#f0f0f0;color:#777;font-size:12px}.reply-code pre{margin:0;padding:14px 16px;overflow:auto;font:12px/1.6 var(--font-mono)}.reply-code pre code{padding:0;background:none;white-space:pre;border-radius:0;font-size:inherit}
 .reply-steps{margin:12px 0 22px;padding-left:23px}.reply-steps li{padding-left:3px;margin-bottom:10px}
-.assistant-working-tail{font-size:14px;line-height:20px;padding:20px 0 5px;color:#8a8a8a}
-@keyframes work-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
 @media(max-width:760px){.work-reply h3{font-size:16px}.work-reply p{margin-bottom:16px}.conversation-inner{padding-bottom:14px}}
-@media(prefers-reduced-motion:reduce){.thinking-label{background:none;-webkit-text-fill-color:currentColor;animation:none}}
+
+/* Completed replies keep the same quiet action row as a finished conversation. */
+.assistant-actions{display:flex;align-items:center;gap:4px;padding:12px 0 5px;color:#929292}
+.assistant-actions button{padding:5px;border-radius:6px}
+.assistant-actions svg{width:16px;height:16px}
+.assistant-actions button[aria-pressed=true]{color:#4c8ae8;background:#e7f2ff}
+.work-reply.custom-reply{white-space:pre-wrap;overflow-wrap:anywhere}
+.popover.reply-popover{top:auto;bottom:145px}

@@ -15,7 +15,7 @@
 [data-appearance=dark] .sidebar{background:#1b1b1b;border-color:#303030}
 [data-appearance=dark] :is(.main,.sidebar-collapsed .main){background:#212121;border-color:#303030}
 [data-appearance=dark] :is(.new-chat,.toc-book-head,.toc-item,.recent-book,.recent-toggle,.breadcrumb>i,.assistant-message,.assistant-tip){color:#ddd}
-[data-appearance=dark] :is(.side-label,.toc-branch,.toc-book-head>i:first-child,.recent-book small,.breadcrumb-detail,.message-actions,.thought-row,.working-row,.subtle-button,.reading-mode span,.assistant-working-tail){color:var(--dark-muted)}
+[data-appearance=dark] :is(.side-label,.toc-branch,.toc-book-head>i:first-child,.recent-book small,.breadcrumb-detail,.message-actions,.thought-row,.working-row,.subtle-button,.reading-mode span,.assistant-actions){color:var(--dark-muted)}
 [data-appearance=dark] .toc-item.active{background:#333;color:#fff}
 [data-appearance=dark] :is(.working-row,.recent-toggle):hover{background:none;color:#eee}
 [data-appearance=dark] :is(.rail-divider,.breadcrumb-detail,.header-separator,.message-rule,.modal-head,.setting-row,.library-entry,.work-status-details){border-color:var(--dark-border)}
@@ -40,7 +40,6 @@
 [data-appearance=dark] .reply-code{background:#191919;border-color:var(--dark-border)}
 [data-appearance=dark] .reply-code-label{background:#2c2c2c;color:#b5b5b5}
 [data-appearance=dark] .reply-code pre code{background:none}
-[data-appearance=dark] .thinking-label{color:#bcbcbc;background-image:linear-gradient(100deg,#aaa 30%,#f0f0f0 50%,#aaa 70%)}
 [data-appearance=dark] :is(.popover,dialog){background:#262626;color:#ececec;border-color:#424242;box-shadow:0 16px 60px #0005}
 [data-appearance=dark] dialog::backdrop{background:#0008}
 [data-appearance=dark] .setting-options button{border-color:#4a4a4a}
@@ -56,4 +55,5 @@
 [data-appearance=dark] :is(.pdf-page-label,.loading,.error-box p){color:#afc5df}
 [data-appearance=dark] .loading:before{border-color:#526782;border-top-color:#afc5df}
 [data-appearance=dark] .pdf-render-error{color:#efb4bd}
-@media(prefers-reduced-motion:reduce){[data-appearance=dark] .thinking-label{background:none}}
+
+[data-appearance=dark] .assistant-actions button[aria-pressed=true]{background:#304966;color:#c3dcff}

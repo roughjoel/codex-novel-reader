@@ -57,3 +57,11 @@
 [data-appearance=dark] .pdf-render-error{color:#efb4bd}
 
 [data-appearance=dark] .assistant-actions button[aria-pressed=true]{background:#304966;color:#c3dcff}
+
+[data-appearance=dark] .work-reply :is(h1,h2,h3,h4,h5,h6){color:#f0f0f0}
+[data-appearance=dark] .work-reply blockquote{color:#b5b5b5;border-color:#555}
+[data-appearance=dark] .work-reply a{color:#94bfff}
+[data-appearance=dark] .work-reply>pre{background:#191919;border-color:var(--dark-border)}
+[data-appearance=dark] .work-reply pre code{background:none}
+[data-appearance=dark] :is(.work-reply hr,.reply-table th,.reply-table td){border-color:var(--dark-border)}
+[data-appearance=dark] .reply-table th{background:#2c2c2c}

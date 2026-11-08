@@ -4,11 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server.mjs",
     "check": "node --check dist/app.js",
     "build:desktop": "node desktop/build.mjs",
     "update:desktop": "node desktop/update.mjs",
-    "setup": "node fetch-vendor.mjs",
-    "start": "node server.mjs"
+    "setup": "node fetch-vendor.mjs"
   }
 }
